@@ -4,6 +4,7 @@ import Cake from "../pages/Cake";
 import Pastries from "../pages/Pastries";
 import AboutUs from "../pages/AboutUs";
 import Cart from "../pages/Cart";
+import Checkout from "../pages/Checkout";
 
 const AppRoutes = () => (
   <Routes>
@@ -12,6 +13,7 @@ const AppRoutes = () => (
     <Route path="/pastries" element={<Pastries />} />
     <Route path="/about" element={<AboutUs />} />
     <Route path="/Cart" element={<Cart />} />
+    <Route path="/checkout" element={<Checkout />} />
   </Routes>
 );
 

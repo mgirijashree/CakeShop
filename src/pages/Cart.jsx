@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useNavigate } from 'react-router-dom';
 import Layout from "../components/Layout";
 import { useCart } from "../context/CartContext";
 
@@ -13,6 +14,7 @@ import scene3 from "../assets/scene3.jpg";
 
 function Cart() {
   const { cart } = useCart();
+  const navigate = useNavigate();
 
   const [qty, setQty] = useState(
     cart.map(() => 1)
@@ -168,49 +170,37 @@ function Cart() {
     );
   };
 
-  const handleSubmit =
-    () => {
-      const fields =
-        [
-          "firstName",
-          "phone",
-          "address",
-          "date",
-          "time",
-          "payment",
-        ];
+ const handleSubmit = () => {
+  const fields = ["firstName", "lastName", "phone", "address", "date", "time", "payment"];
+  
+  let valid = true;
+  // Trigger validation for all fields
+  fields.forEach((field) => {
+    // We create a copy of the validation result
+    const isFieldValid = validate(field, form[field]);
+    if (!isFieldValid) valid = false;
+  });
 
-      let valid =
-        true;
+  if (!valid) {
+    alert("Please fill in all required fields correctly.");
+    return; // Stop execution here if invalid
+  }
 
-      fields.forEach(
-        (
-          field
-        ) => {
-          const ok =
-            validate(
-              field,
-              form[
-                field
-              ]
-            );
+  // If valid, prepare data and navigate
+  const checkoutData = cart.map((item, index) => ({
+    ...item,
+    quantity: qty[index]
+  }));
 
-          if (
-            !ok
-          )
-            valid =
-              false;
-        }
-      );
+  navigate('/checkout', { 
+    state: { 
+      cartItems: checkoutData, 
+      total: total,
+      customerDetails: form 
+    } 
+  });
+};
 
-      if (
-        valid
-      ) {
-        alert(
-          "Order placed successfully 🎉"
-        );
-      }
-    };
 
   const subtotal =
     useMemo(
