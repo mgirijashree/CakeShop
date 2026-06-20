@@ -9,7 +9,7 @@ import signature1 from '../assets/signature1.jpg';
 import chocolateTruffleImg from '../assets/ChocolateTruffle.jpg';
 import redVelvetImg from '../assets/RedVelvet.jpg';
 import blackForestImg from '../assets/BlackForest.jpg';
-import pineappleImg from '../assets/pineapple.jpg';
+import EE3D75Img from '../assets/Pineapple.jpg';
 import redVelvetCake from '../assets/RedVelvetCake.jpg';
 import blackForest1 from '../assets/BlackForest1.jpg';
 import scene1 from '../assets/scene1.jpg';
